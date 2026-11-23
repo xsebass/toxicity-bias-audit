@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split, StratifiedKFold
 import os
 
@@ -80,12 +79,6 @@ def prepare_data(raw_path, out_dir, n=300_000, seed=42):
     val_df.to_parquet(os.path.join(out_dir, "val.parquet"), index=False)
     final_test_df.to_parquet(os.path.join(out_dir, "test.parquet"), index=False)
     print(f"Saved train={len(train_small)}, val={len(val_df)}, test={len(final_test_df)} to {out_dir}")  
-
-
-
-
-
-
 
 if __name__ == "__main__":
    prepare_data("data/raw/all_data.csv", "data/processed")  

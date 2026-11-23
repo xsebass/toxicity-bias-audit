@@ -1,19 +1,9 @@
-# Data (too large for GitHub; download from Kaggle)
 data/
-
-# Course materials
 Doc/
-
-# Python environment and caches
 .venv/
 __pycache__/
 *.pyc
-
-# Jupyter
 .ipynb_checkpoints/
-
-# Trained models (large, reproducible from code)
 results/models/
-
-# Secrets
 .env
+.pytest_cache/

@@ -1,5 +1,6 @@
 # src/stats.py
 import json
+import os
 import sys
 
 import numpy as np
@@ -8,10 +9,11 @@ from scipy import stats
 
 from src.data import MAIN_IDENTITIES
 from src.metrics import bpsn_auc
+from src.paths import CV_PREDICTIONS, CV_SUMMARIES, STATS
 
 
 def load_fold_aucs(run_name):
-    path = "results/summary_" + run_name + ".json"
+    path = CV_SUMMARIES + "/summary_" + run_name + ".json"
     with open(path) as f:
         summary = json.load(f)
     return np.array(summary["fold_aucs"])
@@ -65,7 +67,7 @@ COMPARISONS = [
 
 def load_predictions(run_name):
     train = pd.read_parquet("data/processed/train.parquet")
-    oof = pd.read_parquet("results/oof_" + run_name + ".parquet")
+    oof = pd.read_parquet(CV_PREDICTIONS + "/oof_" + run_name + ".parquet")
     oof = oof.rename(columns={"pred": "pred_" + run_name})
     merged = train.merge(oof[["id", "pred_" + run_name]], on="id")
     annotated = merged[merged["identity_annotated"]]
@@ -155,7 +157,8 @@ if __name__ == "__main__":
     table = pd.DataFrame(rows)
     table["p_holm"] = holm_correction(table["p"])
     table["significant"] = table["p_holm"] < 0.05
-    table.to_csv("results/stats_cv_tests.csv", index=False)
+    os.makedirs(STATS, exist_ok=True)
+    table.to_csv(STATS + "/stats_cv_tests.csv", index=False)
     print(table.to_string(index=False))
 
     if len(sys.argv) > 1 and sys.argv[1] == "bootstrap":
@@ -165,5 +168,5 @@ if __name__ == "__main__":
             boot_table = bootstrap_bpsn_table(run_a, run_b, MAIN_IDENTITIES)
             tables.append(boot_table)
         result = pd.concat(tables)
-        result.to_csv("results/stats_bootstrap_bpsn.csv", index=False)
+        result.to_csv(STATS + "/stats_bootstrap_bpsn.csv", index=False)
         print(result.to_string(index=False))

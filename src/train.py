@@ -2,11 +2,13 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 from src.models import build_model
 import json
+import os
 import sys
 import pandas as pd
 from src.data import MAIN_IDENTITIES
 from src.metrics import bias_report, final_bias_score
 from src.mitigation import balance, augment_with_swaps, mask_dataframe
+from src.paths import CV_BIAS_REPORTS, CV_PREDICTIONS, CV_SUMMARIES
 
 
 def run_cv(df, model_name, balance_data=False, swap_data=False, mask_data=False, strength=1.0):
@@ -46,12 +48,15 @@ def evaluate_and_save(df, oof, fold_aucs, model_name):
     report = bias_report(annotated, MAIN_IDENTITIES)
     final = final_bias_score(df, report)
 
-    df[["id", "y", "pred"]].to_parquet(f"results/oof_{model_name}.parquet", index=False)
-    report.to_csv(f"results/bias_report_{model_name}.csv", index=False)
+    os.makedirs(CV_PREDICTIONS, exist_ok=True)
+    os.makedirs(CV_BIAS_REPORTS, exist_ok=True)
+    os.makedirs(CV_SUMMARIES, exist_ok=True)
+    df[["id", "y", "pred"]].to_parquet(CV_PREDICTIONS + "/oof_" + model_name + ".parquet", index=False)
+    report.to_csv(CV_BIAS_REPORTS + "/bias_report_" + model_name + ".csv", index=False)
     summary = {"model": model_name,
                "fold_aucs": fold_aucs,
                "final_bias_score": final}
-    with open(f"results/summary_{model_name}.json", "w") as f:
+    with open(CV_SUMMARIES + "/summary_" + model_name + ".json", "w") as f:
         json.dump(summary, f, indent=2)
 
     print(report.round(3))

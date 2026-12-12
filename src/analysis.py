@@ -9,6 +9,7 @@ import pandas as pd
 from src.data import MAIN_IDENTITIES
 from src.mitigation import balance
 from src.models import build_model
+from src.paths import ANALYSIS, CV_BIAS_REPORTS, CV_PREDICTIONS, CV_SUMMARIES, FIGURES, MODELS
 
 import numpy as np
 from sklearn.cluster import KMeans
@@ -42,9 +43,9 @@ def train_full_model(model_name, balance_data=False, strength=1.0):
         if strength != 1.0:
             name = name + "_" + str(strength)
 
-    os.makedirs("results/models", exist_ok=True)
-    joblib.dump(model, "results/models/" + name + ".joblib")
-    print("saved results/models/" + name + ".joblib")
+    os.makedirs(MODELS, exist_ok=True)
+    joblib.dump(model, MODELS + "/" + name + ".joblib")
+    print("saved " + MODELS + "/" + name + ".joblib")
     return model
 
 
@@ -101,13 +102,14 @@ def run_weights_analysis():
 
     words_only = weights_before[weights_before["feature"].str.startswith("word__")]
     top_toxic = words_only.sort_values("weight", ascending=False).head(30)
-    top_toxic.to_csv("results/top_toxic_words_lr.csv", index=False)
+    os.makedirs(ANALYSIS, exist_ok=True)
+    top_toxic.to_csv(ANALYSIS + "/top_toxic_words_lr.csv", index=False)
 
     table = identity_word_table(weights_before, weights_after)
-    table.to_csv("results/identity_word_weights.csv", index=False)
+    table.to_csv(ANALYSIS + "/identity_word_weights.csv", index=False)
 
-    os.makedirs("results/figures", exist_ok=True)
-    plot_identity_weights(table, "results/figures/identity_word_weights.png")
+    os.makedirs(FIGURES, exist_ok=True)
+    plot_identity_weights(table, FIGURES + "/identity_word_weights.png")
 
     print("\nTop 15 toxic words:")
     print(top_toxic.head(15).to_string(index=False))
@@ -117,7 +119,7 @@ def run_weights_analysis():
 
 def load_false_positives(run_name):
     train = pd.read_parquet("data/processed/train.parquet")
-    oof = pd.read_parquet("results/oof_" + run_name + ".parquet")
+    oof = pd.read_parquet(CV_PREDICTIONS + "/oof_" + run_name + ".parquet")
     data = train.merge(oof[["id", "pred"]], on="id")
 
     is_identity = data["identity_annotated"] & data["has_identity"]
@@ -197,8 +199,9 @@ def run_cluster_analysis(run_name="lr"):
     print("best k:", best_k)
 
     summary, examples = describe_clusters(fp, labels, X, vectorizer)
-    summary.to_csv("results/fp_clusters_" + run_name + ".csv", index=False)
-    examples.to_csv("results/fp_cluster_examples_" + run_name + ".csv", index=False)
+    os.makedirs(ANALYSIS, exist_ok=True)
+    summary.to_csv(ANALYSIS + "/fp_clusters_" + run_name + ".csv", index=False)
+    examples.to_csv(ANALYSIS + "/fp_cluster_examples_" + run_name + ".csv", index=False)
 
     pd.set_option("display.max_colwidth", 120)
     print(summary.to_string(index=False))
@@ -217,9 +220,9 @@ def run_tradeoff_analysis():
 
     rows = []
     for run_name, strength in runs:
-        report = pd.read_csv("results/bias_report_" + run_name + ".csv")
+        report = pd.read_csv(CV_BIAS_REPORTS + "/bias_report_" + run_name + ".csv")
         report = report[report["subgroup"].isin(groups)]
-        with open("results/summary_" + run_name + ".json") as f:
+        with open(CV_SUMMARIES + "/summary_" + run_name + ".json") as f:
             summary = json.load(f)
         rows.append({
             "strength": strength,
@@ -229,7 +232,8 @@ def run_tradeoff_analysis():
             "mean_fpr_gap": round(report["fpr_gap"].mean(), 4),
         })
     table = pd.DataFrame(rows)
-    table.to_csv("results/balance_tradeoff.csv", index=False)
+    os.makedirs(ANALYSIS, exist_ok=True)
+    table.to_csv(ANALYSIS + "/balance_tradeoff.csv", index=False)
     print(table.to_string(index=False))
 
     plt.figure(figsize=(6, 5))
@@ -243,8 +247,8 @@ def run_tradeoff_analysis():
     plt.title("Balancing strength trade-off (black, white, gay, muslim)")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    os.makedirs("results/figures", exist_ok=True)
-    plt.savefig("results/figures/balance_tradeoff.png", dpi=150)
+    os.makedirs(FIGURES, exist_ok=True)
+    plt.savefig(FIGURES + "/balance_tradeoff.png", dpi=150)
     plt.close()
 
 

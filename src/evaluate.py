@@ -1,3 +1,5 @@
+import os
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -5,6 +7,7 @@ from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_sco
 
 from src.data import MAIN_IDENTITIES
 from src.metrics import bias_report, final_bias_score
+from src.paths import MODELS, TEST
 
 
 FINAL_MODELS = ["lr", "lr_balance_0.5"]
@@ -23,7 +26,7 @@ def choose_threshold(y_true, scores):
 
 
 def evaluate_model(model_name, val, test):
-    model = joblib.load("results/models/" + model_name + ".joblib")
+    model = joblib.load(MODELS + "/" + model_name + ".joblib")
 
     val_scores = model.predict_proba(val["comment_text"])[:, 1]
     threshold = choose_threshold(val["y"], val_scores)
@@ -34,7 +37,8 @@ def evaluate_model(model_name, val, test):
 
     annotated = test[test["identity_annotated"]]
     report = bias_report(annotated, MAIN_IDENTITIES, threshold=threshold)
-    report.to_csv("results/test_bias_report_" + model_name + ".csv", index=False)
+    os.makedirs(TEST, exist_ok=True)
+    report.to_csv(TEST + "/test_bias_report_" + model_name + ".csv", index=False)
 
     summary = {
         "model": model_name,
@@ -61,5 +65,5 @@ if __name__ == "__main__":
         print()
 
     table = pd.DataFrame(summaries)
-    table.to_csv("results/test_summary.csv", index=False)
+    table.to_csv(TEST + "/test_summary.csv", index=False)
     print(table.to_string(index=False))

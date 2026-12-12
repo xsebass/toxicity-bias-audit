@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
-from src.data import MAIN_IDENTITIES
 
 def _safe_auc(labels, scores):
     if labels.nunique() < 2:
@@ -26,19 +25,6 @@ def bnsp_auc(df, subgroup, label_col="y", pred_col="pred"):
     return _safe_auc(rows[label_col], rows[pred_col])
 
 
-def bias_report(df, identities, label_col="y", pred_col="pred"):
-    rows = []
-    for identity in identities:
-        rows.append({
-            "subgroup": identity,
-            "n": int(df[identity].sum()),
-            "subgroup_auc": subgroup_auc(df, identity, label_col, pred_col),
-            "bpsn_auc": bpsn_auc(df, identity, label_col, pred_col),
-            "bnsp_auc": bnsp_auc(df, identity, label_col, pred_col),
-        })
-    return pd.DataFrame(rows).sort_values("bpsn_auc").reset_index(drop=True)
-
-
 def power_mean(values, p=-5):
     values = np.asarray(values, dtype=float)
     return np.nanmean(values ** p) ** (1 / p)
@@ -60,7 +46,6 @@ def fpr(labels, scores, threshold=0.5):
 
 
 def bias_report(df, identities, label_col="y", pred_col="pred", threshold=0.5):
-    background_fpr_rows = []
     rows = []
     for identity in identities:
         sub = df[df[identity]]

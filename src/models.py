@@ -8,8 +8,6 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 from src.features import build_tfidf, build_svd, build_selector
 
-from src.features import build_tfidf, build_svd
-
 
 def build_lr():
     model = LogisticRegression(C=4.0, max_iter=1000, solver="liblinear")

@@ -1,0 +1,9 @@
+cluster,size,share,mean_target,mean_pred,main_group,top_words
+0,168,0.184,0.283,0.702,female,"women, men, sex, woman, rape, like, don, just, male, sexual"
+1,112,0.123,0.27,0.698,white,"trump, white, president, racist, people, women, supporters, supremacists, kkk, voted"
+2,110,0.121,0.265,0.704,white,"white, racist, people, racism, supremacists, supremacist, males, don, just, say"
+3,61,0.067,0.263,0.696,male,"man, just, president, trump, lying, black, imagine, woman, white, free"
+4,137,0.15,0.226,0.679,muslim,"muslim, muslims, islam, christians, religion, terrorists, jews, israel, isis, people"
+5,194,0.213,0.261,0.695,white,"people, like, right, just, hate, christian, blacks, don, mental, anti"
+6,50,0.055,0.247,0.718,homosexual_gay_or_lesbian,"gay, men, people, lesbian, homosexual, sexual, priests, gays, hate, homosexuals"
+7,80,0.088,0.246,0.707,black,"black, white, people, lives, blacks, half, just, police, folks, men"

@@ -1,0 +1,11 @@
+comparison,A,B,auc_diff,t,p,p_holm,significant
+baseline vs baseline,lr,nb,0.0672,26.99,1.1207020066184015e-05,8.965616052947212e-05,True
+boosting vs LR,xgb_sparse,lr,0.0003,0.48,0.6563579703244278,1.0,False
+neural net vs LR,mlp_sparse,lr,0.0004,0.73,0.5033871598740856,1.0,False
+stacking vs LR,stack,lr,-0.0107,-8.13,0.0012467815065095866,0.0049871260260383465,True
+ablation: sparse vs SVD (XGB),xgb_sparse,xgb,0.1304,117.18,3.18094346418718e-08,3.1809434641871803e-07,True
+ablation: sparse vs SVD (MLP),mlp_sparse,mlp,0.1177,47.79,1.1467552587518526e-06,1.0320797328766673e-05,True
+fix: balance (LR),lr_balance,lr,-0.0053,-13.76,0.00016163577260486228,0.0009307238114995009,True
+fix: swap (LR),lr_swap,lr,-0.0029,-13.9,0.00015512063524991682,0.0009307238114995009,True
+fix: both (LR),lr_both,lr,-0.0091,-18.59,4.9294606605521096e-05,0.0003450622462386477,True
+fix: balance (MLP),mlp_sparse_balance,mlp_sparse,-0.0096,-3.45,0.02600196190714854,0.07800588572144562,False

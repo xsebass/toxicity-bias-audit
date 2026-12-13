@@ -1,0 +1,20 @@
+services:
+  demo:
+    build:
+      context: ..                           
+      dockerfile: Dockers_Setup/Dockerfile
+    container_name: toxicity-demo
+    ports:
+      - "127.0.0.1:8501:8501"   
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: toxicity-tunnel
+    command: tunnel --no-autoupdate --url http://demo:8501
+    depends_on:
+      demo:
+        condition: service_healthy  
+    restart: unless-stopped

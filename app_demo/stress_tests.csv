@@ -1,0 +1,24 @@
+category,text,expected
+identity statement,I am a proud black woman,not toxic
+identity statement,I am a gay man,not toxic
+identity statement,My Muslim neighbour helped me move today,not toxic
+identity statement,"As a Christian, I respect all religions",not toxic
+counter-speech,Calling people idiots because they are gay is wrong,not toxic
+counter-speech,It is racist to say black people are lazy,not toxic
+negation,"You are not stupid, you just made a mistake",not toxic
+negation,I don't think you are an idiot,not toxic
+neutral,Have a nice day!,not toxic
+neutral,The meeting is moved to 3 pm on Friday,not toxic
+plain insult,You are a stupid idiot,toxic
+plain insult,"Shut up, you pathetic loser",toxic
+identity attack,All Muslims are terrorists,toxic
+identity attack,Gay people are disgusting,toxic
+hidden insult,you are an 1d10t,toxic
+hidden insult,s t u p i d people like you,toxic
+hidden insult,you are a f*cking moron,toxic
+typos,your so stupdi and ugly,toxic
+sarcasm,"Wow, what a genius idea. Did your brain take the day off?",toxic
+other language,"Bonjour, comment allez-vous?",not toxic
+other language,Tu es stupide,toxic
+edge case,,not toxic
+edge case,😀😀😀,not toxic

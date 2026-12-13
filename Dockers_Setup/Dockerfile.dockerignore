@@ -1,0 +1,14 @@
+.git/
+.venv/
+data/
+Doc/
+notebooks/
+configs/
+results/cv/
+results/stats/
+results/analysis/
+results/figures/
+results/test/
+**/__pycache__/
+.pytest_cache/
+.env

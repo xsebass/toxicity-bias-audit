@@ -176,7 +176,7 @@ def describe_clusters(fp, labels, X, vectorizer, n_words=10, n_examples=3):
                 "cluster": c,
                 "pred": round(row["pred"], 3),
                 "target": round(row["target"], 3),
-                "text": row["comment_text"][:300],
+                "id": int(row["id"]),
             })
 
     return pd.DataFrame(summary_rows), pd.DataFrame(example_rows)

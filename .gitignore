@@ -7,3 +7,5 @@ __pycache__/
 results/models/
 .env
 .pytest_cache/
+DemoVideo/
+results/cv/predictions/

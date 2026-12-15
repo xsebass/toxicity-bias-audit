@@ -14,28 +14,23 @@ MODEL_INFO = {
     },
 }
 
-
 def load_models():
     models = {}
     for name in MODEL_INFO:
         models[name] = joblib.load(MODELS + "/" + name + ".joblib")
     return models
 
-
 def score_text(model, text):
     probabilities = model.predict_proba([text])
     return float(probabilities[0][1])
-
 
 def decision(score, threshold):
     if score >= threshold:
         return "Blocked"
     return "Allowed"
 
-
 def feature_names(model):
     return model.named_steps["tfidf"].get_feature_names_out()
-
 
 def analyze_text(model, text, names, n=10):
     tfidf = model.named_steps["tfidf"]
@@ -61,12 +56,10 @@ def analyze_text(model, text, names, n=10):
     table = table.head(n).reset_index(drop=True)
     return score, table
 
-
 def load_stress_cases(path):
     cases = pd.read_csv(path)
     cases["text"] = cases["text"].fillna("")    
     return cases
-
 
 def run_stress_tests(models, cases):
     rows = []

@@ -8,16 +8,13 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 from src.features import build_tfidf, build_svd, build_selector
 
-
 def build_lr():
     model = LogisticRegression(C=4.0, max_iter=1000, solver="liblinear")
     return model
 
-
 def build_nb():
     model = ComplementNB(alpha=0.5)
     return model
-
 
 def build_xgb():
     svd = build_svd()
@@ -27,7 +24,6 @@ def build_xgb():
         ("xgb", xgb),
     ])
     return model
-
 
 def build_mlp():
     svd = build_svd()
@@ -39,7 +35,6 @@ def build_mlp():
         ("mlp", mlp),
     ])
     return model
-
 
 def build_stack():
     base_models = [
@@ -61,7 +56,6 @@ def build_xgb_sparse():
     ])
     return model
 
-
 def build_mlp_sparse():
     selector = build_selector()
     mlp = MLPClassifier(hidden_layer_sizes=(256, 64), early_stopping=True)
@@ -70,7 +64,6 @@ def build_mlp_sparse():
         ("mlp", mlp),
     ])
     return model
-
 
 def build_model(name):
     if name == "lr":

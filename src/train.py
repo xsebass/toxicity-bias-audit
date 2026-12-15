@@ -10,7 +10,6 @@ from src.metrics import bias_report, final_bias_score
 from src.mitigation import balance, augment_with_swaps, mask_dataframe
 from src.paths import CV_BIAS_REPORTS, CV_PREDICTIONS, CV_SUMMARIES
 
-
 def run_cv(df, model_name, balance_data=False, swap_data=False, mask_data=False, strength=1.0):
     oof = np.zeros(len(df))
     fold_aucs = []

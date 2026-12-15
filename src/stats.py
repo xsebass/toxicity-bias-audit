@@ -11,13 +11,11 @@ from src.data import MAIN_IDENTITIES
 from src.metrics import bpsn_auc
 from src.paths import CV_PREDICTIONS, CV_SUMMARIES, STATS
 
-
 def load_fold_aucs(run_name):
     path = CV_SUMMARIES + "/summary_" + run_name + ".json"
     with open(path) as f:
         summary = json.load(f)
     return np.array(summary["fold_aucs"])
-
 
 def corrected_t_test(aucs_a, aucs_b, test_train_ratio=0.25):
     diffs = aucs_a - aucs_b
@@ -29,7 +27,6 @@ def corrected_t_test(aucs_a, aucs_b, test_train_ratio=0.25):
     t_value = mean_diff / np.sqrt(corrected_variance)
     p_value = 2 * (1 - stats.t.cdf(abs(t_value), df=k - 1))
     return mean_diff, t_value, p_value
-
 
 def holm_correction(p_values):
     p_values = np.array(p_values)
@@ -50,7 +47,6 @@ def holm_correction(p_values):
 
     return adjusted
 
-
 COMPARISONS = [
     ("lr", "nb", "baseline vs baseline"),
     ("xgb_sparse", "lr", "boosting vs LR"),
@@ -64,7 +60,6 @@ COMPARISONS = [
     ("mlp_sparse_balance", "mlp_sparse", "fix: balance (MLP)"),
 ]
 
-
 def load_predictions(run_name):
     train = pd.read_parquet("data/processed/train.parquet")
     oof = pd.read_parquet(CV_PREDICTIONS + "/oof_" + run_name + ".parquet")
@@ -72,7 +67,6 @@ def load_predictions(run_name):
     merged = train.merge(oof[["id", "pred_" + run_name]], on="id")
     annotated = merged[merged["identity_annotated"]]
     return annotated
-
 
 def bootstrap_bpsn_diff(run_a, run_b, identity, n_boot=1000, seed=42):
     data_a = load_predictions(run_a)
@@ -92,7 +86,6 @@ def bootstrap_bpsn_diff(run_a, run_b, identity, n_boot=1000, seed=42):
     low = np.percentile(diffs, 2.5)
     high = np.percentile(diffs, 97.5)
     return diffs.mean(), low, high
-
 
 def bootstrap_bpsn_table(run_a, run_b, identities, n_boot=1000, seed=42):
     data_a = load_predictions(run_a)
@@ -128,16 +121,12 @@ def bootstrap_bpsn_table(run_a, run_b, identities, n_boot=1000, seed=42):
         })
     return pd.DataFrame(rows_out)
 
-
 BOOTSTRAP_COMPARISONS = [
     ("lr_balance", "lr"),
     ("lr_swap", "lr"),
     ("lr_both", "lr"),
     ("mlp_sparse_balance", "mlp_sparse"),
 ]
-
-
-# ---------- Run ----------
 
 if __name__ == "__main__":
     rows = []

@@ -9,9 +9,7 @@ from src.data import MAIN_IDENTITIES
 from src.metrics import bias_report, final_bias_score
 from src.paths import MODELS, TEST
 
-
 FINAL_MODELS = ["lr", "lr_balance_0.5"]
-
 
 def choose_threshold(y_true, scores):
     best_threshold = 0.5
@@ -23,7 +21,6 @@ def choose_threshold(y_true, scores):
             best_f1 = f1
             best_threshold = threshold
     return round(float(best_threshold), 2)
-
 
 def evaluate_model(model_name, val, test):
     model = joblib.load(MODELS + "/" + model_name + ".joblib")
@@ -50,7 +47,6 @@ def evaluate_model(model_name, val, test):
         "f1": round(f1_score(test["y"], test_predictions), 4),
     }
     return summary, report
-
 
 if __name__ == "__main__":
     val = pd.read_parquet("data/processed/val.parquet")

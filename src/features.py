@@ -4,7 +4,6 @@ from sklearn.pipeline import FeatureUnion
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_selection import SelectKBest, chi2
 
-
 def build_tfidf(max_word_features=100_000, max_char_features=100_000, min_df=3):
     word = TfidfVectorizer(
         analyzer="word",

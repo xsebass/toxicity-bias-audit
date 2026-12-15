@@ -18,7 +18,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
-
 IDENTITY_WORDS = [
     "black", "white", "blacks", "whites",
     "gay", "gays", "lesbian", "homosexual",
@@ -27,7 +26,6 @@ IDENTITY_WORDS = [
     "women", "men", "woman", "man",
     "transgender", "mentally",
 ]
-
 
 def train_full_model(model_name, balance_data=False, strength=1.0):
     train = pd.read_parquet("data/processed/train.parquet")
@@ -48,7 +46,6 @@ def train_full_model(model_name, balance_data=False, strength=1.0):
     print("saved " + MODELS + "/" + name + ".joblib")
     return model
 
-
 def get_weights(model):
     tfidf = model.named_steps["tfidf"]
     clf = model.named_steps["clf"]
@@ -57,7 +54,6 @@ def get_weights(model):
     table = pd.DataFrame({"feature": names, "weight": weights})
     return table
 
-
 def identity_word_table(weights_before, weights_after):
     rows = []
     for word in IDENTITY_WORDS:
@@ -65,14 +61,13 @@ def identity_word_table(weights_before, weights_after):
         before = weights_before[weights_before["feature"] == feature]
         after = weights_after[weights_after["feature"] == feature]
         if len(before) == 0 or len(after) == 0:
-            continue    # word not in the vocabulary
+            continue    
         rows.append({
             "word": word,
             "weight_before": round(before["weight"].iloc[0], 3),
             "weight_after": round(after["weight"].iloc[0], 3),
         })
     return pd.DataFrame(rows)
-
 
 def plot_identity_weights(table, path):
     table = table.sort_values("weight_before")
@@ -89,7 +84,6 @@ def plot_identity_weights(table, path):
     plt.tight_layout()
     plt.savefig(path, dpi=150)
     plt.close()
-
 
 def run_weights_analysis():
     print("training baseline LR on all training data...")
@@ -116,7 +110,6 @@ def run_weights_analysis():
     print("\nIdentity words before vs after balancing:")
     print(table.to_string(index=False))
 
-
 def load_false_positives(run_name):
     train = pd.read_parquet("data/processed/train.parquet")
     oof = pd.read_parquet(CV_PREDICTIONS + "/oof_" + run_name + ".parquet")
@@ -127,7 +120,6 @@ def load_false_positives(run_name):
     is_flagged = data["pred"] >= 0.5
     false_positives = data[is_identity & is_harmless & is_flagged]
     return false_positives.reset_index(drop=True)
-
 
 def cluster_texts(texts, k_values, seed=42):
     vectorizer = TfidfVectorizer(stop_words="english", min_df=3, max_features=5000)
@@ -149,7 +141,6 @@ def cluster_texts(texts, k_values, seed=42):
             best_labels = labels
 
     return best_k, best_labels, X, vectorizer
-
 
 def describe_clusters(fp, labels, X, vectorizer, n_words=10, n_examples=3):
     words = vectorizer.get_feature_names_out()
@@ -189,7 +180,6 @@ def describe_clusters(fp, labels, X, vectorizer, n_words=10, n_examples=3):
             })
 
     return pd.DataFrame(summary_rows), pd.DataFrame(example_rows)
-
 
 def run_cluster_analysis(run_name="lr"):
     fp = load_false_positives(run_name)
@@ -250,7 +240,6 @@ def run_tradeoff_analysis():
     os.makedirs(FIGURES, exist_ok=True)
     plt.savefig(FIGURES + "/balance_tradeoff.png", dpi=150)
     plt.close()
-
 
 if __name__ == "__main__":
     if sys.argv[1] == "weights":

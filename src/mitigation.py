@@ -1,7 +1,5 @@
 import pandas as pd
 
-
-
 def balance(train_df, identities, strength=1.0):
     overall_rate = train_df["y"].mean()
     extra_parts = []
@@ -20,8 +18,6 @@ def balance(train_df, identities, strength=1.0):
     balanced = pd.concat([train_df] + extra_parts)
     return balanced
 
-
-
 SWAPS = {
     "black": "white", "white": "black",
     "muslim": "christian", "christian": "muslim",
@@ -33,7 +29,6 @@ SWAPS = {
     "male": "female", "female": "male",
 }
 
-
 def swap_words(text):
     words = text.lower().split(" ")
     new_words = []
@@ -43,7 +38,6 @@ def swap_words(text):
             word = word.replace(clean, SWAPS[clean])
         new_words.append(word)
     return " ".join(new_words)
-
 
 def augment_with_swaps(train_df):
     identity_rows = train_df[train_df["has_identity"]].copy()
@@ -64,7 +58,6 @@ MASK_WORDS = [
 
 MASK_TOKEN = "identityterm"
 
-
 def mask_words(text):
     words = text.lower().split(" ")
     new_words = []
@@ -74,7 +67,6 @@ def mask_words(text):
             word = word.replace(clean, MASK_TOKEN)
         new_words.append(word)
     return " ".join(new_words)
-
 
 def mask_dataframe(df):
     masked = df.copy()

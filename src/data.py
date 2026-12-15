@@ -35,8 +35,6 @@ def load_df(path: str) -> pd.DataFrame:
     df = df.rename(columns={"toxicity": "target"})
     return df
 
-
-#Add binary label, identity flags, and clean text.
 def add_labels(df):
     df["y"] = (df["target"] >= 0.5).astype(int)
     df["identity_annotated"] = (df["identity_annotator_count"] > 0)
